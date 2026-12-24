@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.10
+
+**Tool-calling children no longer fail after their first step.** The router
+treated only a `stop` finish as terminal. A child whose model answered with
+tool calls (`finish.kind === 'tool-calls'`) fell through to the next free
+route, relaying every route's answer into one stream and finally failing with
+`NO_SUITABLE_FREE_ROUTE`. Any non-error finish now ends the request on the
+route that produced it.
+
+**Provider retry policy declares `retryableCodes`.** `dsh-llm-retry` reads
+`policy.retryableCodes`, so a policy without it threw a `TypeError` and masked
+the real failure as `UNKNOWN`. The policy now sets `retryableCodes: []`; the
+router already handles fail-over internally.
+
 ## 0.1.9
 
 **Opt-in paid fallback.** A new **Paid fallback** panel in Plugins → Free
