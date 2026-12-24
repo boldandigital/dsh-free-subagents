@@ -75,3 +75,7 @@ Disabling/uninstalling this plugin removes its enforcement and restores DSH's de
 - **npm** - [`dsh-free-subagents`](https://www.npmjs.com/package/dsh-free-subagents), the install path above.
 - **Plugin market index** - [boldandigital/dsh-plugin-index](https://github.com/boldandigital/dsh-plugin-index), published with GitHub Pages and listed in the harness under **Plugins → Discover → Manage index sources**.
 - **dsh-plugin.org** - the community hub finds plugins by the GitHub topic `dsh-plugin`, which this repository carries.
+
+---
+
+Built by [Bold and Digital](https://boldandigital.com) and [HostSalt](https://hostsalt.com). If you like this project, please give it a star on GitHub.
