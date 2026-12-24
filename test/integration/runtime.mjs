@@ -33,7 +33,7 @@ let ctx; const calls = [], children = [];
 // activation is disposed (the request signal aborts), so capacity slots stay occupied.
 const fake = provider => ({
   providerInfo: p => ({ id: p, name: p }),
-  providerRetryPolicy: () => ({ mode: 'normal', maxRetries: 0 }),
+  providerRetryPolicy: () => ({ mode: 'normal', maxRetries: 0, retryableCodes: [] }),
   async listModels() { return []; },
   async resolveModel(p, id) { return { provider: p, id, name: id, inputModalities: ['text'], context: { contextWindow: 1000000 }, defaultMaxTokens: 8192 }; },
   async prepareCall(p, id) { return { model: await this.resolveModel(p, id), stream: options => this.stream(options) }; },

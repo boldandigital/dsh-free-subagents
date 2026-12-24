@@ -297,3 +297,27 @@ test('a local model provider is a first-class free route and is dispatched', asy
   assert.equal(x.calls[0].provider, 'omlx-local');
   assert.equal(x.calls[0].reasoningEffort, undefined);
 });
+
+
+test('a tool-calls finish is terminal: one route is called and its tool-call answer is relayed once', async () => {
+  const toolCall = async function* () {
+    yield { type: 'text-delta', index: 0, text: 'checking files' };
+    yield { type: 'finish', reason: { kind: 'tool-calls' } };
+  };
+  const x = engine([route('google', 'a'), route('nvidia', 'b'), route('openrouter', 'c:free')], { a: toolCall, b: toolCall, 'c:free': toolCall });
+  const out = await collect(x.adapter.stream(prompt('Fix this bug in the code')));
+  assert.deepEqual(x.calls.map(c => c.model), ['a'], 'the first tool-call answer ends the request');
+  const finishes = out.filter(c => c.type === 'finish');
+  assert.equal(finishes.length, 1);
+  assert.equal(finishes[0].reason.kind, 'tool-calls');
+  assert.equal(out.at(-1).reason?.failure, undefined, 'no NO_SUITABLE_FREE_ROUTE after a successful tool-call finish');
+});
+
+test('the provider retry policy declares retryableCodes so dsh-llm-retry can evaluate it', async () => {
+  const x = engine([route('google', 'a')]);
+  const policy = x.adapter.providerRetryPolicy();
+  assert.equal(policy.mode, 'normal');
+  assert.equal(policy.maxRetries, 0);
+  assert.ok(Array.isArray(policy.retryableCodes), 'retryableCodes is required by dsh-llm-retry');
+  assert.equal(policy.retryableCodes.includes('QUOTA'), false);
+});
