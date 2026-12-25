@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased
+
+**DSH 0.3.0-rc.1 compatibility.** DSH moved the model catalog from
+`remote.session.modelCatalog()` to `remote.models.catalog()` (models remote
+upgrade guide, v0.2.3-alpha.3). The settings page now reads `models.catalog()`
+when the `remote.models` service is mounted and falls back to the legacy
+`session.modelCatalog()` call on older profiles. The namespace is resolved
+optionally through `ctx.get('remote.models')`, so no new required `inject`
+entry or minimum DSH version is introduced.
+
+**English / 中文 switch.** The Free Subagents settings page has a language
+switch in its header, built from the same switch component as the route
+toggles. It switches the whole page (including the section label and the
+previously hard-coded "Model pool", "Advanced cooldowns" and request-error
+strings) between English and Simplified Chinese, remembers the choice in
+localStorage (`dsh-free-subagents.lang`), and defaults to the host locale on
+first use. Added matching `locale/zh.json` metadata.
+
 ## 0.1.10
 
 **Tool-calling children no longer fail after their first step.** The router
