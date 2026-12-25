@@ -37,7 +37,7 @@ with `ACTIVATION_LIMIT_REACHED` until an existing child is disposed.
 
 **Reasoning effort** is per route. The selector lists exactly the levels the model declares in DSH's registry, and **Provider default** sends none. A route whose model does not declare the chosen level is skipped rather than called, so an unsupported level can never break a child request. The main agent's own effort never leaks into a route that has none.
 
-The page follows the host theme: route cards, a segmented control per task, toggle switches, status pills and one primary Save action. Save applies to subsequent calls; active calls use their starting settings. Drafts are page-local: save before leaving. Catalog refresh retains drafts. Conflicting edits are rejected; reload saved settings before trying again. User choices are saved by DSH in the profile, independently of package defaults.
+The page follows the host theme: route cards, a segmented control per task, toggle switches, status pills and one primary Save action. A **中文界面 / Chinese UI** switch in the page header toggles the whole settings page between English and Simplified Chinese; the choice is remembered locally and defaults to the host locale. Save applies to subsequent calls; active calls use their starting settings. Drafts are page-local: save before leaving. Catalog refresh retains drafts. Conflicting edits are rejected; reload saved settings before trying again. User choices are saved by DSH in the profile, independently of package defaults.
 
 ## Paid fallback (opt-in, off by default)
 
@@ -56,7 +56,7 @@ Every route in a reference pool was measured against the real providers, with th
 - **Providers**: any provider the App can reach — OpenRouter (`:free` models only), Google, NVIDIA, and **local models** (OMLX, Ollama, any OpenAI-compatible server registered in DSH) can all sit in the **free pool**, each confirmed explicitly as free-tier. The optional **paid fallback** may also target any installed provider. This plugin stores no keys and reads no account data.
 - **Files**: one local ledger, `~/.dsh/data/free-router-state.json`, holding model identities, cooldowns, approximate counters and timings - no prompts, no answers.
 - **Network**: nothing beyond the model providers the pool names.
-- **Compatibility**: DSH 0.2.2-rc.3 and later (verified on 0.2.2-rc.3), macOS / Linux / Windows, Node 22+. Preview plugin APIs may change.
+- **Compatibility**: DSH 0.2.2-rc.3 and later (verified on 0.2.2-rc.3; model catalog updated for the DSH 0.3.0-rc.1 models remote), macOS / Linux / Windows, Node 22+. Preview plugin APIs may change.
 
 ## Behavior and privacy
 
@@ -66,7 +66,7 @@ Children select `free-auto/auto` through public agent APIs. Input is never silen
 
 ## Compatibility and removal
 
-Test target: DSH 0.2.2-rc.3 and later, verified on 0.2.2-rc.3. Preview plugin APIs may change. This bundle edits no application files or built-in presets. Headless routing has no browser dependency. Some RC Team labels show inherited constructor options; actual child request headers identify the selected virtual model.
+Test target: DSH 0.2.2-rc.3 and later, verified on 0.2.2-rc.3; the model catalog also follows the DSH 0.3.0-rc.1 models remote. Preview plugin APIs may change. This bundle edits no application files or built-in presets. Headless routing has no browser dependency. Some RC Team labels show inherited constructor options; actual child request headers identify the selected virtual model.
 
 Disabling/uninstalling this plugin removes its enforcement and restores DSH's default child model inheritance. Finish active tasks first. Keep user settings and the ledger private. See docs/migration.md and docs/publishing.md.
 
