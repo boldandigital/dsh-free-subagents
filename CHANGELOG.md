@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+**Provider pickers only offered providers with a plain API-key credential.** A
+provider is now selectable when the live model catalog advertises at least one
+model for it with no reported failure, in addition to the declared-credential
+check. This un-hides account/OAuth providers such as CodeArts, OfficeAce and
+DeepSeek account whose auth never lands in the API-key credential store. The
+free-pool add picker, its Add button and the paid-fallback provider picker now
+share one availability rule: a provider with neither a credential nor a catalog
+model stays disabled, while an unreadable credential (`null`) no longer locks
+the whole picker. Vision Router's `-vision` wrapper twins are skipped so each
+provider appears once instead of as a base plus its `+ 自动识图` duplicate.
+
 ## 0.1.10
 
 **Tool-calling children no longer fail after their first step.** The router
