@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Keep **Save changes** and **Discard changes** in a bottom sticky footer with unsaved/error status and matching surface background tokens.
+
 ## 0.1.10
 
 **Tool-calling children no longer fail after their first step.** The router
