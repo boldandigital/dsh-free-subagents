@@ -47,6 +47,22 @@ When armed, the router runs **one** attempt on a chosen paid model after the ent
 
 The paid fallback is not used to continue a partially produced answer: if a free route already emitted content, the request fails with that route's error instead of stitching two models together.
 
+## Fixed model per subagent (opt-in, off by default)
+
+By default every model call is routed independently: a multi-step subagent can
+change model between steps. That spreads free quota but can change style mid-task
+and makes a run hard to reproduce. **Fixed model per subagent** pins one route to a
+child session and keeps that route for the rest of that task. It moves only when
+the pinned route is parked after a failure, or cannot serve the request at all
+(for example an image step on a text-only model); the next successful step then
+re-pins to whatever actually served. Sticky is per session, so concurrent
+children still spread across routes — with the bundle default of three concurrent
+children, up to three routes are still in use at once. A request with no session
+id keeps the old per-call rotation. Turn it on in **Plugins → Free Subagents →
+Fallback and limits**. The trade-off is real: one long task then rests on a
+single free route and may reach its rate limit sooner, which is why it stays off
+until a human opts in.
+
 ## Verified behaviour
 
 Every route in a reference pool was measured against the real providers, with the real profile and the real plugin - latency, reasoning characters, the exact error strings and the ledger parks that follow. The findings, including the three that surprised us (reasoning consumes the output budget, Google's free tier is 20 requests per model per day, and Gemini rejects tool declarations whose name exceeds 128 characters) are in [docs/verification.md](docs/verification.md).

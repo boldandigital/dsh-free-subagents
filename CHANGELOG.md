@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add opt-in **Fixed model per subagent** (`stickySessions`, default `false`): keep a child session on one route and switch only when that route is parked, ineligible, or fails; different sessions still spread across the pool.
+
 ## 0.1.10
 
 **Tool-calling children no longer fail after their first step.** The router
