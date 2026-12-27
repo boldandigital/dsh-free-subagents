@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Broaden `taskOf` keyword coverage (review/diff/patch and CJK terms), prioritize coding over quick for mixed code-fix prompts, filter the newer `Your final answer is delivered automatically` host block, and explain task keywords in the delegation prompt.
+
 ## 0.1.10
 
 **Tool-calling children no longer fail after their first step.** The router
